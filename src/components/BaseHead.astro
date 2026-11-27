@@ -2,7 +2,7 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import {ClientRouter} from "astro:transitions";
-import {SITE_TITLE} from '../consts';
+import {SITE_BRAND, SITE_TITLE} from '../consts';
 
 interface Props {
     title: string;
@@ -19,7 +19,7 @@ const {title, description, current, image = DEFAULT_IMAGE, robots = ROBOTS_DEFAU
 
 // Keep titles short for search results: don't append the brand when the
 // title already contains it (e.g. "Jetexir for WooCommerce").
-const pageTitle = title.includes(SITE_TITLE) ? title : `${title} - ${SITE_TITLE}`;
+const pageTitle = title.includes(SITE_BRAND) ? title : `${title} - ${SITE_TITLE}`;
 
 // Schema.org image URLs must be absolute; resolve against the site URL.
 const absoluteImage = new URL(image, Astro.site ?? Astro.url).href;
